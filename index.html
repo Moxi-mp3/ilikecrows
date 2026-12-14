@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>???</title>
+
+    <!-- Pixelated font -->
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<!--Quack-->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: black;
+            color: white;
+            font-family: 'Press Start 2P', monospace;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        h1 {
+            font-size: 32px;
+            margin-bottom: 80px;
+            text-align: center;
+        }
+
+        .bird-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 70px;
+            flex-wrap: wrap;
+        }
+
+        .bird {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .bird button {
+            background: none;
+            border: 3px solid transparent;
+            padding: 10px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .bird button:hover {
+            border: 3px solid white;
+            transform: scale(1.08);
+        }
+
+        .bird img {
+            width: 160px;
+            height: 160px;
+            object-fit: contain;
+            image-rendering: pixelated;
+        }
+
+        .bird p {
+            font-size: 14px;
+            text-align: center;
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 20px;
+                margin-bottom: 50px;
+            }
+
+            .bird-container {
+                gap: 40px;
+            }
+
+            .bird img {
+                width: 120px;
+                height: 120px;
+            }
+        }
+    </style>
+</head>
+<!--Why are you here?-->
+<body>
+
+    <h1>Bird noises</h1>
+
+    <div class="bird-container">
+
+        <!-- Duck -->
+        <div class="bird">
+            <button onclick="playSound('duck')">
+                <img src="duck.jpg" alt="Duck">
+            </button>
+            <p>Duck</p>
+            <audio id="duck" src="duck.mp3"></audio>
+        </div>
+<!--What makes you think you're worthy??-->
+        <!-- Crow -->
+        <div class="bird">
+            <button onclick="playSound('crow')">
+                <img src="crow.jpg" alt="Crow">
+            </button>
+            <p>Crow</p>
+            <audio id="crow" src="crow.wav"></audio>
+        </div>
+<!--That crow sounded weird...-->
+        <!-- Owl -->
+        <div class="bird">
+            <button onclick="playSound('owl')">
+                <img src="owl.jpg" alt="Owl">
+            </button>
+            <p>Owl</p>
+            <audio id="owl" src="owl.mp3"></audio>
+        </div>
+
+    </div>
+
+    <script>
+        function playSound(bird) {
+            const audio = document.getElementById(bird);
+
+            // Stop other bird sounds
+            document.querySelectorAll('audio').forEach(sound => {
+                sound.pause();
+                sound.currentTime = 0;
+            });
+
+            // Play selected bird sound
+            audio.play();
+        }
+    </script>
+<!--CROWS, are cool-->
+</body>
+</html>
